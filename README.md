@@ -8,7 +8,8 @@ ASP.NET Core 10 REST API (MongoDB + JWT) для лабораторної роб�
 - **Swagger UI:** https://api-production-1167e702.up.railway.app/swagger
 - **OpenAPI JSON:** https://api-production-1167e702.up.railway.app/swagger/v1/swagger.json
 
-Проєкт розгортається з цього репозиторію (гілка `main`). Railway збирає образ за
+Проєкт розгортається з цього репозиторію (гілка `main`) — кожен `push` у `main`
+автоматично запускає новий білд і деплой (Railway Auto Deploy). Railway збирає образ за
 `Dockerfile` (SDK .NET 10 → ASP.NET runtime .NET 10) і запускає застосунок на порту
 зі змінної середовища `PORT`.
 

@@ -12,6 +12,15 @@ using завдання2.Middleware;
 using завдання2.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Railway (та інші хмарні платформи) передають порт через змінну середовища PORT.
+var port = Environment.GetEnvironmentVariable("PORT") ?? "5000";
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ListenAnyIP(Int32.Parse(port));
+});
+
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -95,12 +104,9 @@ using (var scope = app.Services.CreateScope())
     await seeder.SeedAsync();
 }
 
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+app.MapOpenApi();
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseAuthentication();
 app.UseAuthorization();

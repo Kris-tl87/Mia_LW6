@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="завдання2.csproj" />
+  <Project Path="LW4.UnitTests\LW4.UnitTests.csproj" />
+  <Project Path="LW4.IntegrationTests\LW4.IntegrationTests.csproj" />
+</Solution>

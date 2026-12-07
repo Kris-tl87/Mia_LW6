@@ -1,0 +1,13 @@
+using завдання2.Models;
+
+namespace завдання2.Dtos
+{
+    public class UpdateEventDto
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public EventStatus EventStatus { get; set; }
+        public DateTime EventDate { get; set; }
+        public string Venue { get; set; } = string.Empty;
+    }
+}
